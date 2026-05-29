@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tourwave | Smooth Journeys, Memorable Waves</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true"></div>
+    <header class="site-header">
+      <nav class="nav-bar">
+        <a class="logo" href="#top" aria-label="Tourwave home">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 72 48" role="img">
+              <path
+                d="M4 28c8-12 18-18 32-18 12 0 22 4 32 12-7 0-13 4-18 12-5 8-10 12-18 12-12 0-20-6-28-18z"
+                fill="currentColor"
+              />
+              <path
+                d="M10 36c10-8 18-12 28-12 8 0 14 2 22 8"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span class="logo-text">Tourwave</span>
+        </a>
+        <div class="nav-links">
+          <a href="#search">Plan Trip</a>
+          <a href="#cities">Cities</a>
+          <a href="#destinations">Destinations</a>
+          <a href="#hotel-brands">Hotels</a>
+          <a href="#deals">Deals</a>
+          <a href="#rail">Rail</a>
+          <a href="#saved-trips">Saved</a>
+          <a href="#stories">Stories</a>
+
+          <button class="ghost-button" id="openBookingHistory">Booking History</button>
+          <button class="ghost-button" id="openSupport">Support</button>
+          <button class="ghost-button" id="darkModeBtn" aria-label="Toggle dark mode">
+            Moon
+          </button>
+          <button class="ghost-button" id="loginBtn">Login</button>
+          <button class="ghost-button" id="logoutBtn" hidden>Logout</button>
+          <button class="primary-button" id="signupBtn">Sign Up</button>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">Smooth Journeys, Memorable Waves</p>
+          <h1>Plan journeys that feel effortless.</h1>
+          <p class="hero-subtitle">
+            Compare flights, stays, trains, and weekend escapes in one fluid flow.
+            Tourwave keeps everything simple, visual, and ready to book.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#search">Start planning</a>
+            <button class="secondary-button" id="viewDemo">See live deals</button>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <span class="stat">360+</span>
+              <span class="stat-label">Cities covered</span>
+            </div>
+            <div>
+              <span class="stat">4.8</span>
+              <span class="stat-label">Average rating</span>
+            </div>
+            <div>
+              <span class="stat">24/7</span>
+              <span class="stat-label">Support crew</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-card" data-destination="Coorg">
+          <div class="hero-card-header">
+            <div>
+              <p class="card-label">Trending escape</p>
+              <h3>Coorg Mist Trails</h3>
+            </div>
+            <span class="pill">4N / 5D</span>
+          </div>
+          <div class="hero-card-body">
+            <div>
+              <p class="card-label">Stay</p>
+              <p>Forest Glass Cabins</p>
+            </div>
+            <div>
+              <p class="card-label">Starts at</p>
+              <p class="price">INR 18,900</p>
+            </div>
+          </div>
+          <button class="ghost-button" data-open-modal="Coorg Mist Trails">
+            View package
+          </button>
+        </div>
+      </section>
+
+      <section class="search-section" id="search">
+        <div class="search-panel">
+          <div class="tablist" role="tablist" aria-label="Booking options">
+            <button class="tab active" data-tab="flights" role="tab">
+              Flights
+            </button>
+            <button class="tab" data-tab="hotels" role="tab">Hotels</button>
+            <button class="tab" data-tab="trains" role="tab">Trains</button>
+            <button class="tab" data-tab="holidays" role="tab">Holidays</button>
+            <button class="tab" data-tab="cabs" role="tab">Cabs</button>
+          </div>
+
+          <form id="searchForm" novalidate>
+            <div class="field-grid" id="fieldGrid"></div>
+            <div class="form-extras">
+              <label class="toggle">
+                <input type="checkbox" name="directOnly" />
+                <span>Direct only</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" name="flexible" />
+                <span>Flexible dates</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" name="offers" checked />
+                <span>Show deals</span>
+              </label>
+              <button class="swap-button" type="button" id="swapFields">
+                Swap
+              </button>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="chip" data-from="Bengaluru" data-to="Goa">
+                Quick Goa
+              </button>
+              <button type="button" class="chip" data-from="Delhi" data-to="Leh">
+                Mountain ride
+              </button>
+              <button type="button" class="chip" data-city="Mumbai">
+                City stays
+              </button>
+            </div>
+            <div class="form-actions">
+              <button class="primary-button" type="submit">Search tourwave</button>
+              <span class="helper" id="formHelper">Instant results appear below.</span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="results" id="results" aria-live="polite">
+        <div class="section-heading">
+          <h2>Curated picks for you</h2>
+          <p>Based on your search, here are the best matches.</p>
+        </div>
+        <div class="results-grid" id="resultsGrid"></div>
+      </section>
+
+      <section class="cities" id="cities">
+        <div class="section-heading">
+          <h2>India capitals + global gateways</h2>
+          <p>Tap a city to fill your search in seconds.</p>
+        </div>
+        <div class="city-grid">
+          <div class="city-panel">
+            <h3>State capitals</h3>
+            <p>From Amaravati to Thiruvananthapuram, start local.</p>
+            <div class="chip-cloud">
+              <button class="city-chip" data-city="Amaravati">Amaravati</button>
+              <button class="city-chip" data-city="Itanagar">Itanagar</button>
+              <button class="city-chip" data-city="Dispur">Dispur</button>
+              <button class="city-chip" data-city="Patna">Patna</button>
+              <button class="city-chip" data-city="Raipur">Raipur</button>
+              <button class="city-chip" data-city="Panaji">Panaji</button>
+              <button class="city-chip" data-city="Gandhinagar">Gandhinagar</button>
+              <button class="city-chip" data-city="Chandigarh">Chandigarh</button>
+              <button class="city-chip" data-city="Shimla">Shimla</button>
+              <button class="city-chip" data-city="Ranchi">Ranchi</button>
+              <button class="city-chip" data-city="Bengaluru">Bengaluru</button>
+              <button class="city-chip" data-city="Thiruvananthapuram">
+                Thiruvananthapuram
+              </button>
+              <button class="city-chip" data-city="Bhopal">Bhopal</button>
+              <button class="city-chip" data-city="Mumbai">Mumbai</button>
+              <button class="city-chip" data-city="Imphal">Imphal</button>
+              <button class="city-chip" data-city="Shillong">Shillong</button>
+              <button class="city-chip" data-city="Aizawl">Aizawl</button>
+              <button class="city-chip" data-city="Kohima">Kohima</button>
+              <button class="city-chip" data-city="Bhubaneswar">Bhubaneswar</button>
+              <button class="city-chip" data-city="Jaipur">Jaipur</button>
+              <button class="city-chip" data-city="Gangtok">Gangtok</button>
+              <button class="city-chip" data-city="Chennai">Chennai</button>
+              <button class="city-chip" data-city="Hyderabad">Hyderabad</button>
+              <button class="city-chip" data-city="Agartala">Agartala</button>
+              <button class="city-chip" data-city="Lucknow">Lucknow</button>
+              <button class="city-chip" data-city="Dehradun">Dehradun</button>
+              <button class="city-chip" data-city="Kolkata">Kolkata</button>
+              <button class="city-chip" data-city="Port Blair">Port Blair</button>
+              <button class="city-chip" data-city="Leh">Leh</button>
+              <button class="city-chip" data-city="Kavaratti">Kavaratti</button>
+              <button class="city-chip" data-city="Puducherry">Puducherry</button>
+              <button class="city-chip" data-city="New Delhi">New Delhi</button>
+              <button class="city-chip" data-city="Srinagar">Srinagar</button>
+            </div>
+          </div>
+          <div class="city-panel">
+            <h3>International gateways</h3>
+            <p>Fast routes to trending global cities.</p>
+            <div class="gateway-grid">
+              <article class="gateway-card" data-city="Dubai" data-destination="Dubai">
+                <h4>Dubai</h4>
+                <p>Shopping + desert escapes</p>
+                <span class="pill">INR 18,700</span>
+              </article>
+              <article class="gateway-card" data-city="Singapore" data-destination="Singapore">
+                <h4>Singapore</h4>
+                <p>City lights + night safari</p>
+                <span class="pill">INR 22,300</span>
+              </article>
+              <article class="gateway-card" data-city="Bangkok" data-destination="Bangkok">
+                <h4>Bangkok</h4>
+                <p>Street food + skyline stays</p>
+                <span class="pill">INR 15,900</span>
+              </article>
+              <article class="gateway-card" data-city="London" data-destination="London">
+                <h4>London</h4>
+                <p>Classic theaters + Thames walks</p>
+                <span class="pill">INR 42,500</span>
+              </article>
+              <article class="gateway-card" data-city="Paris" data-destination="Paris">
+                <h4>Paris</h4>
+                <p>Museums + riverside cafes</p>
+                <span class="pill">INR 39,800</span>
+              </article>
+              <article class="gateway-card" data-city="Tokyo" data-destination="Tokyo">
+                <h4>Tokyo</h4>
+                <p>Neon nights + zen mornings</p>
+                <span class="pill">INR 48,200</span>
+              </article>
+              <article class="gateway-card" data-city="Sydney" data-destination="Sydney">
+                <h4>Sydney</h4>
+                <p>Harbor views + coastal drives</p>
+                <span class="pill">INR 55,400</span>
+              </article>
+              <article class="gateway-card" data-city="Istanbul" data-destination="Istanbul">
+                <h4>Istanbul</h4>
+                <p>Grand bazaars + Bosphorus</p>
+                <span class="pill">INR 28,600</span>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="destinations" id="destinations">
+        <div class="section-heading">
+          <h2>Top routes with fresh vibes</h2>
+          <p>Browse destinations crafted by our travel curators.</p>
+        </div>
+        <div class="card-grid">
+          <article class="image-card" data-destination="Jaipur">
+            <div class="card-media"></div>
+            <div class="card-body">
+              <h3>Jaipur Pink Trails</h3>
+              <p>Heritage walks, art cafes, and palace stays.</p>
+              <button class="text-button" data-open-modal="Jaipur Pink Trails">
+                Explore
+              </button>
+            </div>
+          </article>
+          <article class="image-card" data-destination="Meghalaya">
+            <div class="card-media"></div>
+            <div class="card-body">
+              <h3>Meghalaya Cloud Drives</h3>
+              <p>Waterfalls, living bridges, and hidden trails.</p>
+              <button class="text-button" data-open-modal="Meghalaya Cloud Drives">
+                Explore
+              </button>
+            </div>
+          </article>
+          <article class="image-card" data-destination="Rishikesh">
+            <div class="card-media"></div>
+            <div class="card-body">
+              <h3>Rishikesh River Calm</h3>
+              <p>Yoga mornings and river raft evenings.</p>
+              <button class="text-button" data-open-modal="Rishikesh River Calm">
+                Explore
+              </button>
+            </div>
+          </article>
+          <article class="image-card" data-destination="Udaipur">
+            <div class="card-media"></div>
+            <div class="card-body">
+              <h3>Udaipur Lake Dreams</h3>
+              <p>Rooftop sunsets and regal stays.</p>
+              <button class="text-button" data-open-modal="Udaipur Lake Dreams">
+                Explore
+              </button>
+            </div>
+          </article>
+          <article class="image-card" data-destination="Darjeeling">
+            <div class="card-media"></div>
+            <div class="card-body">
+              <h3>Darjeeling Tea Trails</h3>
+              <p>Mountain rails and tea estate walks.</p>
+              <button class="text-button" data-open-modal="Darjeeling Tea Trails">
+                Explore
+              </button>
+            </div>
+          </article>
+          <article class="image-card" data-destination="Pondicherry">
+            <div class="card-media"></div>
+            <div class="card-body">
+              <h3>Pondicherry Coast</h3>
+              <p>Beach cafes and colonial lanes.</p>
+              <button class="text-button" data-open-modal="Pondicherry Coast">
+                Explore
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="flight-highlights" id="flight-highlights">
+        <div class="section-heading">
+          <h2>Popular flight lanes</h2>
+          <p>Real destination previews for the routes travelers search most.</p>
+        </div>
+        <div class="results-grid">
+          <article class="result-card" data-destination="Paris">
+            <p class="card-label">Long haul favorite</p>
+            <h3>New Delhi to Paris</h3>
+            <p>Air France | 9h 35m nonstop</p>
+            <span class="price">INR 48,900</span>
+          </article>
+          <article class="result-card" data-destination="Dubai">
+            <p class="card-label">Weekend luxury</p>
+            <h3>Mumbai to Dubai</h3>
+            <p>Emirates | 3h 15m nonstop</p>
+            <span class="price">INR 22,800</span>
+          </article>
+          <article class="result-card" data-destination="Singapore">
+            <p class="card-label">City break</p>
+            <h3>Bengaluru to Singapore</h3>
+            <p>Singapore Airlines | 4h 35m nonstop</p>
+            <span class="price">INR 19,900</span>
+          </article>
+          <article class="result-card" data-destination="Bangkok">
+            <p class="card-label">Food trail</p>
+            <h3>Kolkata to Bangkok</h3>
+            <p>Thai Airways | 2h 45m nonstop</p>
+            <span class="price">INR 18,450</span>
+          </article>
+          <article class="result-card" data-destination="London">
+            <p class="card-label">Classic Europe</p>
+            <h3>Mumbai to London</h3>
+            <p>British Airways | 9h 50m nonstop</p>
+            <span class="price">INR 52,300</span>
+          </article>
+          <article class="result-card" data-destination="Tokyo">
+            <p class="card-label">Neon getaway</p>
+            <h3>Bengaluru to Tokyo</h3>
+            <p>ANA | 11h 25m one stop</p>
+            <span class="price">INR 57,600</span>
+          </article>
+          <article class="result-card" data-destination="Sydney">
+            <p class="card-label">Coastal dream</p>
+            <h3>New Delhi to Sydney</h3>
+            <p>Qantas | 13h 20m one stop</p>
+            <span class="price">INR 63,900</span>
+          </article>
+          <article class="result-card" data-destination="Leh">
+            <p class="card-label">Mountain ride</p>
+            <h3>New Delhi to Leh</h3>
+            <p>Vistara | 1h 35m nonstop</p>
+            <span class="price">INR 8,960</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="hotel-brands" id="hotel-brands">
+        <div class="section-heading">
+          <h2>International hotel brands</h2>
+          <p>Book trusted stays across India and abroad.</p>
+        </div>
+        <div class="brand-grid">
+          <span class="brand-pill">Radisson Blu</span>
+          <span class="brand-pill">ITC Hotels</span>
+          <span class="brand-pill">Taj</span>
+          <span class="brand-pill">Oberoi</span>
+          <span class="brand-pill">Marriott</span>
+          <span class="brand-pill">Hyatt</span>
+          <span class="brand-pill">Hilton</span>
+          <span class="brand-pill">Accor</span>
+          <span class="brand-pill">IHG</span>
+          <span class="brand-pill">Four Seasons</span>
+          <span class="brand-pill">Sheraton</span>
+          <span class="brand-pill">Lemon Tree</span>
+        </div>
+        <div class="section-heading">
+          <h3>Featured stays</h3>
+          <p>More hotels with destination-matched photos and city-focused stays.</p>
+        </div>
+        <div class="results-grid">
+          <article class="result-card" data-destination="Jaipur">
+            <p class="card-label">Heritage stay</p>
+            <h3>Taj Palace Courtyard</h3>
+            <p>Jaipur | Breakfast + rooftop palace view</p>
+            <span class="price">INR 8,750</span>
+          </article>
+          <article class="result-card" data-destination="Udaipur">
+            <p class="card-label">Lakefront suite</p>
+            <h3>Udaivilas Signature Rooms</h3>
+            <p>Udaipur | Sunset deck + boat transfer</p>
+            <span class="price">INR 16,900</span>
+          </article>
+          <article class="result-card" data-destination="Goa">
+            <p class="card-label">Beachfront pick</p>
+            <h3>Taj Fort Aguada Escape</h3>
+            <p>Goa | Sea-view balcony + breakfast</p>
+            <span class="price">INR 11,600</span>
+          </article>
+          <article class="result-card" data-destination="Kochi">
+            <p class="card-label">Harbor charm</p>
+            <h3>Brunton Boatyard</h3>
+            <p>Kochi | Heritage wing + waterfront dining</p>
+            <span class="price">INR 12,400</span>
+          </article>
+          <article class="result-card" data-destination="Singapore">
+            <p class="card-label">Skyline nights</p>
+            <h3>Marina Bay Collection</h3>
+            <p>Singapore | Infinity deck + city pass</p>
+            <span class="price">INR 21,800</span>
+          </article>
+          <article class="result-card" data-destination="Dubai">
+            <p class="card-label">City luxury</p>
+            <h3>Downtown Palm Residences</h3>
+            <p>Dubai | Burj view + airport transfer</p>
+            <span class="price">INR 19,500</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="deals" id="deals">
+        <div class="section-heading">
+          <h2>Dealwave specials</h2>
+          <p>Limited-time offers with flexible cancellation.</p>
+        </div>
+        <div class="deal-controls">
+          <button class="ghost-button" id="dealPrev">Prev</button>
+          <button class="ghost-button" id="dealNext">Next</button>
+        </div>
+        <div class="deal-track" id="dealTrack">
+          <article class="deal-card" data-destination="Goa">
+            <h3>Goa Shoreline</h3>
+            <p>Flights + stay + breakfast</p>
+            <span class="price">INR 12,400</span>
+            <button class="primary-button" data-open-modal="Goa Shoreline">
+              Book
+            </button>
+          </article>
+          <article class="deal-card" data-destination="Ooty">
+            <h3>Ooty Tea Escape</h3>
+            <p>Train + hillside homestay</p>
+            <span class="price">INR 8,950</span>
+            <button class="primary-button" data-open-modal="Ooty Tea Escape">
+              Book
+            </button>
+          </article>
+          <article class="deal-card" data-destination="Dubai">
+            <h3>Dubai Night Glow</h3>
+            <p>Flight + visa + transfer</p>
+            <span class="price">INR 34,800</span>
+            <button class="primary-button" data-open-modal="Dubai Night Glow">
+              Book
+            </button>
+          </article>
+          <article class="deal-card" data-destination="Kerala">
+            <h3>Coastal Kerala</h3>
+            <p>Houseboat + airport pickup</p>
+            <span class="price">INR 19,600</span>
+            <button class="primary-button" data-open-modal="Coastal Kerala">
+              Book
+            </button>
+          </article>
+          <article class="deal-card" data-destination="Jaipur">
+            <h3>Jaipur Heritage</h3>
+            <p>Flights + palace stay</p>
+            <span class="price">INR 14,300</span>
+            <button class="primary-button" data-open-modal="Jaipur Heritage">
+              Book
+            </button>
+          </article>
+          <article class="deal-card" data-destination="Singapore">
+            <h3>Singapore Skyline</h3>
+            <p>Flight + 3 nights + city pass</p>
+            <span class="price">INR 41,200</span>
+            <button class="primary-button" data-open-modal="Singapore Skyline">
+              Book
+            </button>
+          </article>
+          <article class="deal-card" data-destination="Leh">
+            <h3>Leh Adventure</h3>
+            <p>Flights + local transfers</p>
+            <span class="price">INR 21,450</span>
+            <button class="primary-button" data-open-modal="Leh Adventure">
+              Book
+            </button>
+          </article>
+          <article class="deal-card" data-destination="Bangkok">
+            <h3>Bangkok Food Trail</h3>
+            <p>Flight + 4 nights + tour</p>
+            <span class="price">INR 29,800</span>
+            <button class="primary-button" data-open-modal="Bangkok Food Trail">
+              Book
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="rail" id="rail">
+        <div class="section-heading">
+          <h2>Popular train corridors</h2>
+          <p>Fast rails between capital cities and holiday hubs.</p>
+        </div>
+        <div class="rail-grid">
+          <article class="rail-card" data-destination="Jaipur">
+            <h3>New Delhi - Jaipur</h3>
+            <p>Vande Bharat | 4h 15m</p>
+            <span class="pill">AC Chair</span>
+          </article>
+          <article class="rail-card" data-destination="Goa">
+            <h3>Mumbai - Goa</h3>
+            <p>Tejas Express | 7h 30m</p>
+            <span class="pill">Executive</span>
+          </article>
+          <article class="rail-card" data-destination="Bengaluru">
+            <h3>Chennai - Bengaluru</h3>
+            <p>Shatabdi | 4h 40m</p>
+            <span class="pill">CC</span>
+          </article>
+          <article class="rail-card" data-destination="Guwahati">
+            <h3>Kolkata - Guwahati</h3>
+            <p>Humsafar | 17h 20m</p>
+            <span class="pill">3A</span>
+          </article>
+          <article class="rail-card" data-destination="Pune">
+            <h3>Hyderabad - Pune</h3>
+            <p>Duronto | 9h 10m</p>
+            <span class="pill">2A</span>
+          </article>
+          <article class="rail-card" data-destination="Varanasi">
+            <h3>Lucknow - Varanasi</h3>
+            <p>Intercity | 4h 00m</p>
+            <span class="pill">Sleeper</span>
+          </article>
+          <article class="rail-card" data-destination="Darjeeling">
+            <h3>New Jalpaiguri - Darjeeling</h3>
+            <p>Darjeeling Himalayan Railway | 7h 20m</p>
+            <span class="pill">Toy Train</span>
+          </article>
+          <article class="rail-card" data-destination="Ooty">
+            <h3>Mettupalayam - Ooty</h3>
+            <p>Nilgiri Mountain Railway | 4h 50m</p>
+            <span class="pill">Heritage</span>
+          </article>
+          <article class="rail-card" data-destination="Udaipur">
+            <h3>Jaipur - Udaipur</h3>
+            <p>Chetak Express | 7h 10m</p>
+            <span class="pill">2A</span>
+          </article>
+          <article class="rail-card" data-destination="Rishikesh">
+            <h3>New Delhi - Haridwar</h3>
+            <p>Jan Shatabdi | 4h 45m</p>
+            <span class="pill">CC</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="why-tourwave" id="stories">
+        <div class="section-heading">
+          <h2>Why travelers choose Tourwave</h2>
+          <p>Simple tools. Human support. Smart deals.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Smart route builder</h3>
+            <p>Mix flights, trains, and cabs in one timeline.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Stay matchmaker</h3>
+            <p>Filter by vibe: workcation, heritage, or luxury.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Tourwave wallet</h3>
+            <p>Save credits and redeem across bookings.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="story-strip">
+        <div>
+          <h2>Travel stories that feel personal.</h2>
+          <p>
+            Tourwave blends curated picks, flexible filters, and a human support
+            crew that stays with you before and after your trip.
+          </p>
+          <button class="secondary-button" data-open-modal="Tourwave Stories">
+            Read stories
+          </button>
+        </div>
+        <div class="story-card">
+          <p class="card-label">Featured creator</p>
+          <h3>Rhea, Chennai</h3>
+          <p>
+            Built a 5-day workcation in Himachal with train + cabin + cafe
+            credits.
+          </p>
+          <span class="pill">View plan</span>
+        </div>
+      </section>
+
+      <section class="reviews">
+        <div class="section-heading">
+          <h2>What Travelers Say</h2>
+          <p>Trusted by thousands of happy travelers.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>5/5 Rating</h3>
+            <p>Best travel booking experience. Easy to use and affordable.</p>
+            <strong>- Rahul Sharma</strong>
+          </div>
+          <div class="feature-card">
+            <h3>5/5 Rating</h3>
+            <p>Booked my Goa trip within minutes. Great offers.</p>
+            <strong>- Priya Verma</strong>
+          </div>
+          <div class="feature-card">
+            <h3>5/5 Rating</h3>
+            <p>Clean interface and smooth booking process.</p>
+            <strong>- Arjun Kumar</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="recent-searches">
+        <div class="section-heading">
+          <h2>Recent Searches</h2>
+          <p>Your latest travel interests.</p>
+        </div>
+        <div class="utility-actions">
+          <button class="ghost-button" id="clearRecentSearches">Clear history</button>
+        </div>
+        <div id="recentSearchList" class="feature-grid">
+          <div class="feature-card">No recent searches yet.</div>
+        </div>
+      </section>
+
+      <section class="saved-trips" id="saved-trips">
+        <div class="section-heading">
+          <h2>Saved Trips <span id="savedTripsCount">0</span></h2>
+          <p>Keep your favorite routes, stays, and weekend plans in one place.</p>
+        </div>
+        <div class="utility-actions">
+          <button class="ghost-button" id="clearSavedTrips">Clear saved</button>
+        </div>
+        <div id="savedTripsList" class="results-grid">
+          <div class="feature-card">No saved trips yet.</div>
+        </div>
+      </section>
+
+      <section class="saved-trips" id="bookings">
+        <div class="section-heading">
+          <h2>Upcoming Bookings <span id="bookingsCount">0</span></h2>
+          <p>Your confirmed Tourwave bookings and email-ready confirmations.</p>
+        </div>
+        <div class="utility-actions">
+          <button class="ghost-button" id="clearBookings">Clear bookings</button>
+        </div>
+        <div id="bookingsList" class="results-grid">
+          <div class="feature-card">No bookings confirmed yet.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <h3>Tourwave</h3>
+        <p>Build trips that feel like you.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#destinations">Destinations</a>
+        <a href="#deals">Deals</a>
+        <a href="#search">Plan trip</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="#">Help center</a>
+        <a href="#">Cancellation</a>
+        <a href="#">Contact</a>
+      </div>
+    </footer>
+
+    <div class="modal" id="actionModal" aria-hidden="true">
+      <div class="modal-content" role="dialog" aria-modal="true">
+        <button class="modal-close" id="closeModal" aria-label="Close">X</button>
+        <div id="modalInfoView">
+          <h3 id="modalTitle">Booking</h3>
+          <p id="modalMessage"></p>
+          <button class="primary-button" id="confirmModal">Continue</button>
+        </div>
+
+        <form id="bookingForm" class="booking-form" hidden novalidate>
+          <div class="booking-header">
+            <p class="card-label">Complete your booking</p>
+            <h3 id="bookingTitle">Trip booking</h3>
+            <p id="bookingSubtitle">Fill all traveler details to confirm your trip.</p>
+          </div>
+
+          <div class="booking-grid">
+            <label class="booking-field">
+              <span>Lead traveler name</span>
+              <input type="text" id="bookingName" name="bookingName" placeholder="Enter full name" required />
+            </label>
+            <label class="booking-field">
+              <span>Email</span>
+              <input type="email" id="bookingEmail" name="bookingEmail" placeholder="Enter email address" required />
+            </label>
+            <label class="booking-field">
+              <span>Phone number</span>
+              <input type="tel" id="bookingPhone" name="bookingPhone" placeholder="Enter phone number" required />
+            </label>
+            <label class="booking-field">
+              <span>Start city</span>
+              <input type="text" id="bookingOrigin" name="bookingOrigin" placeholder="From city" required />
+            </label>
+            <label class="booking-field">
+              <span>Destination</span>
+              <input type="text" id="bookingDestination" name="bookingDestination" readonly required />
+            </label>
+            <label class="booking-field">
+              <span>Travel date</span>
+              <input type="date" id="bookingDate" name="bookingDate" required />
+            </label>
+            <label class="booking-field">
+              <span>No. of members</span>
+              <input type="number" id="bookingMembers" name="bookingMembers" min="1" max="8" value="1" required />
+            </label>
+            <label class="booking-field">
+              <span>Package / ticket type</span>
+              <select id="bookingPreference" name="bookingPreference" required>
+                <option value="">Select option</option>
+                <option value="Economy">Economy</option>
+                <option value="Premium">Premium</option>
+                <option value="Family">Family</option>
+                <option value="Luxury">Luxury</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="booking-members">
+            <p class="card-label">Traveler names</p>
+            <div id="bookingMembersList" class="member-list"></div>
+          </div>
+
+          <label class="booking-field booking-field-full">
+            <span>Special requests</span>
+            <textarea id="bookingRequests" name="bookingRequests" rows="4" placeholder="Meals, room preference, pickup, accessibility, or anything else"></textarea>
+          </label>
+
+          <p class="helper">
+            All traveler details are required before booking. A confirmation email preview will be generated after booking.
+          </p>
+
+          <div class="card-actions">
+            <button type="button" class="ghost-button" id="bookingCancel">Cancel</button>
+            <button type="submit" class="primary-button">Book now</button>
+          </div>
+        </form>
+
+        <div id="bookingSuccessView" class="booking-success" hidden>
+          <p class="card-label">Booking confirmed</p>
+          <h3 id="bookingSuccessTitle">Your trip is reserved</h3>
+          <p id="bookingSuccessMessage"></p>
+          <div class="booking-email-preview" id="bookingEmailPreview"></div>
+          <div class="card-actions">
+            <button class="ghost-button" id="closeSuccessModal" type="button">Close</button>
+            <button class="primary-button" id="bookAnotherTrip" type="button">Book another trip</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="loginModal">
+      <div class="modal-content">
+        <button class="modal-close" id="closeLogin">X</button>
+        <h2>Login to Tourwave</h2>
+        <input type="email" placeholder="Enter Email" class="login-input" />
+        <input type="password" placeholder="Enter Password" class="login-input" />
+        <button class="primary-button" id="loginSubmit">Login</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
